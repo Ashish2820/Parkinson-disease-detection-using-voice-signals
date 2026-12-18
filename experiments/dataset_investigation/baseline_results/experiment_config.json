@@ -1,0 +1,116 @@
+{
+  "random_state": 42,
+  "outer_splits": 5,
+  "inner_splits": 3,
+  "feature_columns": [
+    "jitter_local",
+    "jitter_local_abs",
+    "jitter_rap",
+    "jitter_ppq5",
+    "jitter_ddp",
+    "shimmer_local",
+    "shimmer_local_dB",
+    "shimmer_apq3",
+    "shimmer_apq5",
+    "shimmer_apq11",
+    "shimmer_dda",
+    "AC_autocorrelation",
+    "NTH_noise_to_harmonics",
+    "HTN_harmonics_to_noise",
+    "median_pitch",
+    "mean_pitch",
+    "std_pitch",
+    "min_pitch",
+    "max_pitch",
+    "num_pulses",
+    "num_periods",
+    "mean_period",
+    "std_period",
+    "frac_unvoiced_frames",
+    "num_voice_breaks",
+    "degree_voice_breaks"
+  ],
+  "validation_strategy": "GroupKFold(n_splits=5) grouped by subject_id, train_data.txt only",
+  "models": [
+    "LogisticRegression",
+    "SVM",
+    "RandomForest",
+    "GradientBoosting"
+  ],
+  "param_grids": {
+    "LogisticRegression": {
+      "C": [
+        0.001,
+        0.01,
+        0.1,
+        1,
+        10,
+        100
+      ],
+      "class_weight": [
+        null,
+        "balanced"
+      ]
+    },
+    "SVM": {
+      "C": [
+        0.1,
+        1,
+        10,
+        100
+      ],
+      "gamma": [
+        "scale",
+        "auto",
+        0.01,
+        0.001
+      ],
+      "class_weight": [
+        null,
+        "balanced"
+      ]
+    },
+    "RandomForest": {
+      "n_estimators": [
+        100,
+        200,
+        400
+      ],
+      "max_depth": [
+        null,
+        5,
+        10,
+        20
+      ],
+      "min_samples_leaf": [
+        1,
+        2,
+        4
+      ],
+      "class_weight": [
+        null,
+        "balanced"
+      ]
+    },
+    "GradientBoosting": {
+      "max_iter": [
+        100,
+        200,
+        300
+      ],
+      "learning_rate": [
+        0.01,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "max_depth": [
+        3,
+        5,
+        8,
+        null
+      ]
+    }
+  },
+  "excluded_file": "test_data.txt (all class=1, no Healthy controls, not usable for this task)"
+}

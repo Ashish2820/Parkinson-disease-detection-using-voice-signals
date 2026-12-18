@@ -1,0 +1,16 @@
+selector,classifier,accuracy,precision,recall,f1
+anova,ANN,0.798,0.825,0.917,0.868
+anova,DecisionTree,0.761,0.827,0.849,0.837
+anova,KNN,0.782,0.844,0.864,0.851
+anova,LogisticRegression,0.772,0.822,0.877,0.847
+anova,SVM,0.767,0.802,0.905,0.849
+chi2,ANN,0.773,0.815,0.889,0.849
+chi2,DecisionTree,0.741,0.809,0.842,0.825
+chi2,KNN,0.737,0.831,0.806,0.813
+chi2,LogisticRegression,0.759,0.823,0.855,0.835
+chi2,SVM,0.791,0.828,0.9,0.861
+mrmr,ANN,0.816,0.83,0.938,0.881
+mrmr,DecisionTree,0.758,0.823,0.849,0.836
+mrmr,KNN,0.785,0.853,0.858,0.851
+mrmr,LogisticRegression,0.777,0.835,0.868,0.849
+mrmr,SVM,0.811,0.832,0.93,0.877

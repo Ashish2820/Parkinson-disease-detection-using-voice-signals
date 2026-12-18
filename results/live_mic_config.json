@@ -1,0 +1,48 @@
+{
+  "selector": "mrmr",
+  "k": 22,
+  "model_name": "LogisticRegression",
+  "features": [
+    "DFA",
+    "f2",
+    "RPDE",
+    "minIntensity",
+    "numPulses",
+    "f1",
+    "meanIntensity",
+    "numPeriodsPulses",
+    "apq11Shimmer",
+    "maxIntensity",
+    "locPctJitter",
+    "gender",
+    "b4",
+    "meanPeriodPulses",
+    "meanHarmToNoiseHarmonicity",
+    "locAbsJitter",
+    "ppq5Jitter",
+    "locDbShimmer",
+    "rapJitter",
+    "ddpJitter",
+    "locShimmer",
+    "b3"
+  ],
+  "expected_performance_nested_cv": {
+    "accuracy": {
+      "mean": 0.7947,
+      "std": 0.0666
+    },
+    "precision": {
+      "mean": 0.8123,
+      "std": 0.0728
+    },
+    "recall": {
+      "mean": 0.9465,
+      "std": 0.0313
+    },
+    "f1": {
+      "mean": 0.8727,
+      "std": 0.0431
+    }
+  },
+  "note": "Trained on the 32 classical Praat acoustic measures (jitter, shimmer, harmonicity, glottal pulses, intensity, formants, DFA, RPDE) that have unambiguous standard formulas and can be computed consistently from a live recording. Deliberately excludes MFCCs and their deltas (also extractable in principle) because testing showed their exact scale depends on frame-rate/window parameters that can't be verified against the original dataset's undocumented extraction software, and also excludes the wavelet-transform features used by the main 150-feature research model for the same reason. Lower ceiling, higher trustworthiness."
+}

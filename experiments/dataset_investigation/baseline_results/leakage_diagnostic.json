@@ -1,0 +1,23 @@
+{
+  "naive_nongrouped_accuracy_mean": 0.6211538461538462,
+  "naive_nongrouped_accuracy_std": 0.030315159173912417,
+  "naive_nongrouped_fold_scores": [
+    0.6442307692307693,
+    0.625,
+    0.6057692307692307,
+    0.6586538461538461,
+    0.5721153846153846
+  ],
+  "subject_grouped_accuracy_mean": 0.5673076923076923,
+  "subject_grouped_accuracy_std": 0.07354355067681902,
+  "subject_grouped_fold_scores": [
+    0.47115384615384615,
+    0.5096153846153846,
+    0.5528846153846154,
+    0.6586538461538461,
+    0.6442307692307693
+  ],
+  "inflation_points": 5.384615384615388,
+  "model": "LogisticRegression (fixed, untuned, same for both conditions)",
+  "purpose": "Leakage-risk measurement only (Phase 2) -- not a tuning attempt."
+}

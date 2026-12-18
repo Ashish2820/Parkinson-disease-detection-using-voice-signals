@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroVoice — Parkinson's Detection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">NV</div>
+      <div class="brand-text">
+        <strong>NeuroVoice</strong>
+        <span>Parkinson's Voice Analysis</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-view="predict">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Prediction
+      </button>
+      <button class="nav-item" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 3v18h18M7 14l4-4 3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Explainability
+      </button>
+      <button class="nav-item" data-view="history">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 12a9 9 0 109-9 9 9 0 00-9 9zm0 0H1m2 0l2-2m-2 2l2 2M12 7v5l4 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        History
+      </button>
+    </nav>
+
+    <div class="sidebar-panel" id="model-panel">
+      <div class="panel-label">Active model</div>
+      <select id="model-select" class="select"></select>
+      <div class="metric-grid hidden" id="model-metrics"></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <span>SWE3004 · VIT</span>
+      <span>Subject-grouped nested CV</span>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="view-title">Prediction</h1>
+        <p id="view-subtitle">Run a prediction from a dataset sample, manual entry, or live microphone.</p>
+      </div>
+      <div class="badges">
+        <span class="badge">SHAP Explainable AI</span>
+        <span class="badge">Stacking Ensemble</span>
+        <span class="badge accent">Leakage-Free Validation</span>
+      </div>
+    </header>
+
+    <!-- ============== PREDICTION VIEW ============== -->
+    <section class="view" id="view-predict">
+      <div class="source-tabs">
+        <button class="source-tab active" data-source="sample">Dataset Sample</button>
+        <button class="source-tab" data-source="manual">Manual Entry</button>
+        <button class="source-tab" data-source="audio">🎤 Live Microphone</button>
+      </div>
+
+      <!-- Sample source -->
+      <div class="source-panel" id="source-sample">
+        <div class="card">
+          <div class="card-row">
+            <div class="field">
+              <label>Filter by true label</label>
+              <select id="sample-filter" class="select">
+                <option value="all">All</option>
+                <option value="pd">PD only</option>
+                <option value="healthy">Healthy only</option>
+              </select>
+            </div>
+            <div class="field grow">
+              <label>Sample row</label>
+              <select id="sample-select" class="select"></select>
+            </div>
+            <button class="btn primary" id="sample-run">Run Prediction</button>
+          </div>
+          <p class="hint">The true label is the real clinical diagnosis recorded in the dataset — it's what the prediction is checked against, not something the model produced.</p>
+        </div>
+      </div>
+
+      <!-- Manual source -->
+      <div class="source-panel hidden" id="source-manual">
+        <div class="card">
+          <p class="hint">Enter values for the top features used by the active model (remaining features use dataset medians).</p>
+          <div class="manual-grid" id="manual-grid"></div>
+          <button class="btn primary" id="manual-run">Run Prediction</button>
+        </div>
+      </div>
+
+      <!-- Audio source -->
+      <div class="source-panel hidden" id="source-audio">
+        <div class="card">
+          <div class="field" style="max-width:240px">
+            <label>Speaker gender</label>
+            <select id="audio-gender" class="select">
+              <option value="0">Female</option>
+              <option value="1">Male</option>
+            </select>
+          </div>
+
+          <div class="audio-controls">
+            <button class="btn" id="record-btn">
+              <span class="rec-dot"></span> Record
+            </button>
+            <span id="record-status">Not recording</span>
+            <label class="btn file-btn">
+              Upload file
+              <input type="file" id="audio-file" accept=".wav,.mp3,.ogg,.flac,.m4a" hidden>
+            </label>
+          </div>
+          <audio id="audio-preview" controls class="hidden"></audio>
+          <button class="btn primary" id="audio-run" disabled>Run Prediction</button>
+          <div id="audio-diagnostics-wrap" class="hidden">
+            <details class="diagnostics">
+              <summary>🔍 Show extracted feature values (mic vs. upload diagnosis)</summary>
+              <div id="audio-diagnostics-table"></div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="result-area hidden" id="result-area">
+        <div class="card result-card">
+          <h3>Prediction</h3>
+          <div class="result-row">
+            <div id="result-verdict" class="verdict"></div>
+            <div class="confidence-wrap">
+              <span>PD probability</span>
+              <div class="confidence-bar"><div class="confidence-fill" id="confidence-fill"></div></div>
+              <span id="confidence-pct">—</span>
+            </div>
+          </div>
+          <div id="result-truth" class="truth-note hidden"></div>
+          <div id="result-mem-warning" class="notice warn hidden">
+            ⚠️ This is a training-data row the deployed model has already seen (refit on 100% of data for production). Confidence here is expected to look unrealistically high — it is not a measure of real-world accuracy.
+          </div>
+        </div>
+        <div class="card">
+          <h3>Why did the model predict this? <span class="muted">(SHAP)</span></h3>
+          <canvas id="shap-chart" height="260"></canvas>
+          <p class="hint">Red bars push toward Parkinson's; blue bars push toward Healthy.</p>
+          <div class="narrative-list" id="narrative-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== DASHBOARD VIEW ============== -->
+    <section class="view hidden" id="view-dashboard">
+      <div class="card">
+        <div class="card-row">
+          <div class="field grow">
+            <label>Model</label>
+            <select id="dash-model-select" class="select"></select>
+          </div>
+          <div class="field">
+            <label>Sample size: <span id="dash-n-label">60</span></label>
+            <input type="range" id="dash-n" min="20" max="150" step="10" value="60">
+          </div>
+          <button class="btn primary" id="dash-run">Compute</button>
+        </div>
+        <p class="hint" id="dash-summary"></p>
+      </div>
+
+      <div class="dash-grid">
+        <div class="card">
+          <h3>Global Feature Importance</h3>
+          <p class="hint">Mean |SHAP value| across all sampled recordings — which features matter most overall.</p>
+          <canvas id="global-importance-chart" height="320"></canvas>
+        </div>
+        <div class="card">
+          <h3>Impact Distribution</h3>
+          <p class="hint">Each dot is one recording. Position shows push toward PD (right) or Healthy (left); color shows whether that feature's own value was high (warm) or low (cool).</p>
+          <canvas id="beeswarm-chart" height="320"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== HISTORY VIEW ============== -->
+    <section class="view hidden" id="view-history">
+      <div class="card">
+        <div class="card-row">
+          <p class="hint" style="margin:0">Predictions made this session (cleared on page reload — nothing is sent anywhere or stored permanently).</p>
+          <button class="btn" id="history-clear">Clear history</button>
+        </div>
+      </div>
+      <div id="history-empty" class="card">
+        <p class="hint" style="margin:0">No predictions yet this session. Run one from the Prediction tab and it'll show up here.</p>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </main>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="app.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+[
+  {
+    "fold": 1,
+    "train_subjects": 32,
+    "train_recordings": 832,
+    "test_subjects": 8,
+    "test_recordings": 208,
+    "train_class_balance": {
+      "1": 416,
+      "0": 416
+    },
+    "test_class_balance": {
+      "1": 104,
+      "0": 104
+    }
+  },
+  {
+    "fold": 2,
+    "train_subjects": 32,
+    "train_recordings": 832,
+    "test_subjects": 8,
+    "test_recordings": 208,
+    "train_class_balance": {
+      "1": 416,
+      "0": 416
+    },
+    "test_class_balance": {
+      "1": 104,
+      "0": 104
+    }
+  },
+  {
+    "fold": 3,
+    "train_subjects": 32,
+    "train_recordings": 832,
+    "test_subjects": 8,
+    "test_recordings": 208,
+    "train_class_balance": {
+      "1": 416,
+      "0": 416
+    },
+    "test_class_balance": {
+      "1": 104,
+      "0": 104
+    }
+  },
+  {
+    "fold": 4,
+    "train_subjects": 32,
+    "train_recordings": 832,
+    "test_subjects": 8,
+    "test_recordings": 208,
+    "train_class_balance": {
+      "1": 416,
+      "0": 416
+    },
+    "test_class_balance": {
+      "1": 104,
+      "0": 104
+    }
+  },
+  {
+    "fold": 5,
+    "train_subjects": 32,
+    "train_recordings": 832,
+    "test_subjects": 8,
+    "test_recordings": 208,
+    "train_class_balance": {
+      "1": 416,
+      "0": 416
+    },
+    "test_class_balance": {
+      "1": 104,
+      "0": 104
+    }
+  }
+]
